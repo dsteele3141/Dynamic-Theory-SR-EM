@@ -1,0 +1,30 @@
+======================================================================
+same_c_maxwell_mechanics.sage
+======================================================================
+
+(A) One metric, one c: field equations and light speed
+  [PASS] x0 = ict (Report Eq 19 with the i of Eqs 68-70): dx_j dx_j = dx^2 - c^2 dt^2 = -ds^2, ds = c dt at rest (Eq 17)
+  [PASS] d/dx0 with x0 = ict is -(i/c) d/dt: the operator used in the field equations (E2, E3)
+  [PASS] sum_j d_j d_j (j = 0..3) = laplacian - (1/c^2) d_t^2: the metric's d'Alembertian
+  [PASS] d_k F_jk = -box A_j + d_j(d_k A_k): in Lorenz gauge the reduced equations are box A = -(4 pi/c) J
+  [PASS] plane wave solves box = 0 iff omega = c k: light travels at the metric's c
+  [PASS] 5D: a mode along the mass axis has omega = c sqrt(k^2 + a0^2 kappa^2)
+  [PASS] its group speed c k / sqrt(k^2 + a0^2 kappa^2) < c: the mass axis adds no second speed
+
+(B) phi is the arc-length ratio of the same metric; c is the particle speed limit
+  [PASS] dx = v dt: ds = c dt sqrt(1 - v^2/c^2), so phi = dtau/dt = sqrt(1 - v^2/c^2) (Book 5.110-5.120)
+  [PASS] charge in uniform E (E1's force qE, p = m v/phi): p = qE t, v -> c as t -> oo
+
+(C) The c in the Lorentz force is the c of x0 = ict (Weber's constant)
+  [PASS] (q/c) F_ak dx_k/dt = q(E + v x B/c): the 1/c of the magnetic force comes from x0 = ict
+  [PASS] moving line charges: lam(E - vB/c) = (2 lam^2/r)(1 - v^2/c^2) = the Lorentz-transformed Coulomb force
+
+(D) CONTROLS: a second constant c_em != c_mech
+  [PASS] the particle interval c_m^2 dt^2 - dx^2 is boost invariant iff the boost uses c_m
+  [PASS] the wave operator (dual form c_e^2 dt^2 - dx^2) is boost invariant iff the boost uses c_e
+  [PASS] so fields and particles share one symmetry group iff c_e = c_m
+  [PASS] field of a uniformly moving charge (boosted Coulomb) solves the c_e wave equation only with the c_e boost
+  [PASS] and is real only for v < c_e: a charge with c_e < v < c_m would have no bound field (vacuum Cherenkov)
+  [PASS] line charges with Weber constant c_e != c_m: magnetic and transformed Coulomb forces disagree
+
+All checks passed.

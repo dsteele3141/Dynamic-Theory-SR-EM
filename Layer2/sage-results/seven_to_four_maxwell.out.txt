@@ -1,0 +1,55 @@
+======================================================================
+seven_to_four_maxwell.sage
+======================================================================
+
+(A) Bianchi dF = 0: ten components = four field equations
+  [PASS] (1,2,3): [a] div B
+  [PASS] (0,b,c): -i [b]_a, i.e. curl E + (1/c) dB/dt (3 components)
+  [PASS] (b,c,4): [f]_a, i.e. curl V + a0 dB/dgamma (3 components)
+  [PASS] (0,a,4): -i [g]_a, i.e. grad V0 + (1/c) dV/dt - a0 dE/dgamma (3 components; Ross-corrected sign)
+  [PASS] these 10 are all the independent components of dF in 5D (C(5,3) = 10)
+  [PASS] F = dA: E = -grad Phi - (1/c) dA/dt, B = curl A, V0 = -(1/c) dA4/dt - a0 dPhi/dgamma, V = grad A4 - a0 dA/dgamma
+  [PASS] F = dA: all ten Bianchi components vanish identically
+
+(B) Source equations dF_jk/dx_k = (4 pi/c) J_j: five components = three equations
+  [PASS] j = 0: (i)([d] - 4 pi rho), i.e. div E + a0 dV0/dgamma = 4 pi rho
+  [PASS] j = a: [c], i.e. curl B - (1/c) dE/dt + a0 dV/dgamma = (4 pi/c) J (3 components)
+  [PASS] j = 4: -([h] + (4 pi/c) J4), i.e. div V + (1/c) dV0/dt = -(4 pi/c) J4
+  [PASS] d_j d_k F_jk = 0 identically (antisymmetry): so d_j J_j = 0 is forced
+  [PASS] d_j J_j = drho/dt + div J + a0 dJ4/dgamma: [e] = Report Eq 72
+  Count: Bianchi gives [a] [b] [f] [g], sources give [c] [d] [h]: seven equations.
+
+(C) Reduction: fields independent of gamma (mass density held fixed)
+  [PASS] [d] -> Gauss: div E = 4 pi rho, exactly (no V term)
+  [PASS] [a] -> div B = 0, exactly
+  [PASS] [b] -> Faraday, exactly
+  [PASS] [c] -> Ampere-Maxwell: curl B - (1/c) dE/dt = (4 pi/c) J, exactly (no V term)
+  [PASS] V0, V appear in none of Maxwell's four: the V-sector decouples (V = 0 not needed)
+  [PASS] [f], [g] -> curl V = 0, grad V0 + (1/c) dV/dt = 0: E, B absent (decoupled both ways)
+  [PASS] d/dt(Gauss) + c div(Ampere-Maxwell) = -(4 pi)(drho/dt + div J): continuity follows from [c], [d]
+  [PASS] [e] with d/dgamma = 0 is the classical drho/dt + div J = 0 (J4 drops out)
+  [PASS] J4 = rho u4 (Report convention J = rho dx/dt): u4 = 0 => J4 = 0 for every rho
+  [PASS] d/dgamma = 0: V0 = -(1/c) dA4/dt, V = grad A4 (the V-sector is one scalar A4)
+  [PASS] [h] becomes the wave equation lap A4 - (1/c^2) d2A4/dt2 = -(4 pi/c) J4 (speed c; source 0 if u4 = 0)
+  [PASS] a gauge function Lambda(t, x) independent of gamma leaves A4 unchanged (d4 Lambda = 0): V = 0 is a separate condition
+
+  CONTROLS
+  [PASS] CONTROL: V0 = gamma f(x) (d/dgamma != 0) adds a0 f to Gauss's law
+  [PASS] CONTROL: V linear in gamma adds a0 dV/dgamma to Ampere-Maxwell
+  [PASS] CONTROL: u4 != 0 with J4 depending on gamma: 4D charge not conserved (extra a0 dJ4/dgamma)
+
+(D) Comparison with the Book's printed equations (Williams 2011, Eqs 11.4-11.8)
+  Book 11.8 [a] [b] [e] [f] [h] agree with (A)-(B) above (Book V4 = Report V0).
+  Book 11.8 [g] 'grad V4 + (1/c) dV/dt = a0 dE/dy' agrees with (A) (Ross-corrected sign).
+  Slips in the digitised Book text (OCR conversion; some may be conversion
+  artefacts, not print errors; none affects the physics):
+   - 11.6/11.8[d]: '4 pi rho / c' should read '4 pi rho' (from j = 0 above; the c
+     cancels against J0 = i c rho).
+   - 11.6 third line: '(c/4pi) J4' should read '-(4 pi/c) J4' (11.8[h] has it right).
+   - 11.8[c] omits the '+ a0 dV/dy' that 11.6 carries (correct only at d/dy = 0).
+   - 11.4 fourth line 'div V + a0 dE/dy = 0' mixes a scalar and a vector; the
+     equation meant is [g], and the fragment after 11.4 shows '+ a0 dE/dy', the
+     uncorrected 68d sign. 11.8[g] is correct.
+  [PASS] Gauss coefficient: from j = 0, J0 = i c rho gives 4 pi rho, not 4 pi rho / c
+
+All checks passed.

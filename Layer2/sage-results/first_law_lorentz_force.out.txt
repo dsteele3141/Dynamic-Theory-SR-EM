@@ -1,0 +1,36 @@
+======================================================================
+first_law_lorentz_force.sage
+======================================================================
+
+(A) 4D, metric (+,-,-,-): Euler-Lagrange of L = (m/2) g(u,u) + (q/c) A_j u^j
+  [PASS] EL_j = m g_jj a^j - (q/c) F_jk u^k, F = dA, for generic A (one-form term adds only this)
+  [PASS] F_jk u^j u^k = 0: the force preserves g(u,u) (rest mass constant)
+  [PASS] spatial force = gam q (E + w x B / c), E = -grad Phi - dA/c dt, B = curl A
+  [PASS] time component = gam q (E.w)/c: power q E.w, the work rate of the first law
+  [PASS] magnetic part does no work: w.(w x B) = 0
+
+(B) Path dependence <=> F != 0; exact one-form = no force (CONTROL)
+  [PASS] loop integral of A around a rectangle = flux of F_12 (cubic A, exact)
+  [PASS] CONTROL: A -> A + d(Lambda) leaves the equations of motion unchanged
+  [PASS] CONTROL: exact one-form (A = d Lambda) has F = 0, so no force
+
+(C) Converse: Helmholtz conditions for a'' = f(t, x, v), multiplier = identity
+  [PASS] H2 has a solution
+  [PASS] H2 forces every quadratic coefficient c_ijk = 0 (force affine in v)
+  [PASS] H2 forces b_ij = -b_ji (antisymmetric: b_ij v_j = (v x B)_i)
+  [PASS] M_ij = df_i/dv_j is v-independent and antisymmetric
+  [PASS] H3 = (curl E + dB/dt)_l + v_l div B for each l: H3 holds for all v iff Faraday AND div B = 0
+  [PASS] with E, B from potentials (c=1), Faraday and div B = 0 hold identically
+  [PASS] CONTROL: a symmetric velocity coupling (s_01 != 0) violates H2
+
+(D) 5D, Report convention (x0 = ict, x4 = gamma/a0): particle side = Div T side
+  [PASS] 5D EL_j = m a_j - (q/c) F_jk u^k (Report convention, Euclidean form)
+  [PASS] E = -grad Phi - (1/c) dA/dt and B = curl A (standard, from F01 = iE etc.)
+  [PASS] F has the Report's layout: F01=iE1, F12=B3, F13=-B2, F23=B1, F04=iV0, Fa4=Va
+  [PASS] particle-side force density (1/c) F_jk J^k = Report p.97 K = Div T, all 5 components
+  [PASS] x4-independent potential with A_4 = 0 => V0 = V1 = V2 = V3 = 0
+  [PASS] u4 = 0 and V = 0: K_a = rho (E + w x B/c)_a (4D Lorentz force density), K_4 = 0
+  [PASS] u4 = 0 and V = 0: K_0 = (i/c) J.E, the first law's work rate
+  [PASS] CONTROL: with u4 = 0 but V != 0 the mass force K_4 = rho V0 - J.V/c survives
+
+All checks passed.

@@ -1,0 +1,26 @@
+======================================================================
+maxwell_source_from_action.sage
+======================================================================
+
+(A) Euler-Lagrange of L = -(1/16 pi) F_jk F_jk + (1/c) J_j A_j
+  [PASS] EL_j = -(1/4 pi) [dF_jk/dx_k - (4 pi/c) J_j] for all five j: Report Eq 70 with 4 pi
+  [PASS] L = (E^2 - B^2)/8pi + (V0^2 - V^2)/8pi - rho Phi + J.A/c + J4 A4/c (standard Gaussian form + V-sector)
+  [PASS] the five EL equations are E2's [d], [c], [h] (same fields, same signs)
+
+(B) One action for fields and particles; gauge invariance <=> Eq 72
+  [PASS] particle coupling (q/c) A_j u_j (E1) and field coupling (1/c) J_j A_j: same sign, J = sum q u
+  [PASS] delta L = (1/c) d_j(J_j Lambda) - (Lambda/c) d_j J_j: F^2 term exactly invariant
+  [PASS] so the action is gauge invariant (up to a boundary term) iff d_j J_j = 0 = Report Eq 72
+
+(C) Reduction d/dgamma = 0: 4D Maxwell density + a decoupled scalar
+  [PASS] L(d/dgamma = 0) = L_Maxwell,4D(Phi, A) + L_scalar(A4): no cross terms
+  [PASS] vary Phi: div E = 4 pi rho (Gauss, Gaussian units)
+  [PASS] vary A: curl B - (1/c) dE/dt = (4 pi/c) J (Ampere-Maxwell)
+
+(D) The coefficient is physical: Coulomb's law; CONTROLS
+  [PASS] Phi = q/r: E = q/r^2 and flux 4 pi r^2 E = 4 pi q (Gauss with 4 pi, point charge)
+  [PASS] force on q' (E1: F = q' E) = q q'/r^2, outward for like signs: Coulomb, unit coefficient
+  [PASS] CONTROL: -1/8pi instead of -1/16pi gives dF = (2 pi/c) J (Coulomb off by a factor 2)
+  [PASS] CONTROL: +1/16pi gives dF = -(4 pi/c) J: div E = -4 pi rho, like charges ATTRACT (excluded)
+
+All checks passed.

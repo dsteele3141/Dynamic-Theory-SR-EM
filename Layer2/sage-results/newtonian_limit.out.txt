@@ -1,0 +1,38 @@
+======================================================================
+newtonian_limit.sage
+======================================================================
+
+(A) phi = 1: Newtonian mechanics (Report pp.53-55)
+  [PASS] phi = 1: exactness of dS = (dU/dv) dv - F dx holds for F = F(x) (Report p.54)
+  [PASS] isentropic dS = 0: dU = F dx (work-energy theorem) = v (m a - F), so m a = F for v != 0 (Eq 42)
+  [PASS] F = -dV/dx: H = T + V has dH/dt = v (m a - F) = 0 on Newton's equation
+  [PASS] dE = 0 and dU = 0 for every dx force F = 0 (E-conservative is not classically conservative)
+
+(B) Leading order of the S2 relativistic forms
+  [PASS] phi = 1 - v^2/2c^2 + O(v^4): phi -> 1 as v/c -> 0
+  [PASS] real force phi Fhat -> Fhat(x) at leading order
+  [PASS] L -> T - V
+  [PASS] p -> m v
+  [PASS] H -> T + V
+  [PASS] E = gamma m c^2 -> m c^2 + T: the rest energy is a constant and drops out of the motion
+
+(C) First corrections, order v^2/c^2
+  [PASS] L = T - V + m v^4/8c^2 + O(v^6)
+  [PASS] p = m v (1 + v^2/2c^2) + O(v^5)
+  [PASS] kinetic energy mc^2(gamma - 1) = (1/2) m v^2 + 3 m v^4/8c^2 + O(v^6)
+  [PASS] equation of motion d(gamma m v)/dt = m a (1 + 3 v^2/2c^2) + O(v^4) = Fhat
+  [PASS] constant force: x = F t^2/2m - F^3 t^4/(8 m^3 c^2) + O(1/c^4)
+  [PASS] proper time dtau = dt (1 - v^2/2c^2) + O(v^4)
+  [PASS] velocity addition w = u + v - uv(u + v)/c^2 + O(1/c^4)
+  [PASS] boost -> Galilean x' = x - v t, t' = t at 1/c = 0
+
+(D) Correspondence in the Report's terms
+  [PASS] c -> oo (phi -> 1): L -> T - V, p -> m v, H -> T + V exactly
+  [PASS] the real force phi Fhat differs from Newton's Fhat by - v^2 Fhat/2c^2 at first order
+
+(E) CONTROLS
+  [PASS] friction F = -b v with phi = 1: dM/dx - dN/dv = -b != 0, dS inexact (velocity-dependent forces are not reversible)
+  [PASS] wrong phi = 1 - v^2/c^2: same Newtonian limit (p -> m v)
+  [PASS] but E^2 - (pc)^2 = m^2c^4/(1 - v^2/c^2) drifts already at order v^2: the first correction selects phi
+
+All checks passed.

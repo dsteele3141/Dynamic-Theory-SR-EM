@@ -1,0 +1,33 @@
+======================================================================
+lorentz_group_covariance.sage
+======================================================================
+
+(A) Constant coefficients -> Minkowski form (cross term included)
+  [PASS] P^T H P = diag(c^2, -1): constant stability form = Minkowski metric after a linear change
+
+(B) Isometries = Poincare group
+  [PASS] identity: d_j d_k xi_l = (d_j K_kl + d_k K_jl - d_l K_jk)/2 for ANY smooth xi (constant metric)
+  -> Killing (K = 0) forces d d xi = 0: every Killing field is affine, xi = a + omega x
+  [PASS] linear part: eta.omega antisymmetric -> 6 free parameters (3 rotations + 3 boosts); with a: 10
+  [PASS] each generator satisfies omega^T eta + eta omega = 0
+  [PASS] they close: [g_i, g_j] lies in their span (Lorentz algebra so(1,3))
+  [PASS] exp(theta c K_x) = boost t' = cosh th t + sinh th x/c, x' = c sinh th t + cosh th x (v = c tanh th): dB/dth = K B, B(0) = 1
+  [PASS] 5D (Eq 60): the Minkowski-type metric has 10 generators, so(1,4)
+  [PASS] those that leave the mass axis alone (no mixing with x4): 6 = so(1,3)
+
+(C) Covariance of Maxwell and the Lorentz force (x0 = ict, L^T L = 1)
+  [PASS] L (boost along x, x0 = ict) is complex orthogonal: L^T L = 1
+  [PASS] F'(x') = L F(x) L^T: the field strength is a tensor
+  [PASS] d'_k F'_jk = L_jk d_l F_kl: the source equations hold in every frame with J' = L J
+  [PASS] Bianchi identities d_j F'_kl + cyclic = 0 in the new frame (identically)
+  [PASS] E'_par = E_par, E'_perp = G (E + v x B/c)_perp (frame moving at v = beta c along x)
+  [PASS] B'_par = B_par, B'_perp = G (B - v x E/c)_perp
+  [PASS] invariants: E^2 - B^2 and E.B unchanged
+  [PASS] force density (1/c) F J (p.97, 4D part) is a vector: (L F L^T)(L J) = L (F J)
+  [PASS] particle: u_j u_j is invariant (dtau invariant), so m du/dtau = (q/c) F u holds in every frame
+
+(D) CONTROL: Galilean boosts
+  [PASS] light wave: Lorentz-boosted still solves box = 0; Galilean-boosted gives box = (2v/c + v^2/c^2) k^2 f != 0
+  [PASS] Newton m x'' = F is Galilean covariant: x -> x - v t leaves the acceleration unchanged
+
+All checks passed.

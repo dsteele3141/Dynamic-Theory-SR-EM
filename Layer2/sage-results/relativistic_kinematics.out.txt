@@ -1,0 +1,41 @@
+======================================================================
+relativistic_kinematics.sage
+======================================================================
+
+(A) Proper time = arc length / c (Eq 17), invariant, monotone
+  [PASS] dx = v dt: dtau = ds/c = dt sqrt(1 - v^2/c^2) = dt/gamma
+  [PASS] the boost of S1 preserves the metric, so tau is the same in every frame
+  [PASS] timelike (|v| < c): dtau^2 > 0, so dtau = dS (scaled) >= 0 is the second law on the worldline
+
+(B) Time dilation, reciprocity, the twin effect
+  [PASS] a clock moving at v: proper interval T appears as dt = gamma T in the frame where it moves
+  [PASS] reciprocal: a clock at rest in S appears slow by the same gamma in S' (the inverse boost)
+  [PASS] twin: out and back at v over distance D: tau_trip = tau_home sqrt(1 - v^2/c^2) < tau_home
+  [PASS] inertial worldline extremises tau (first variation zero for any fixed-endpoint wiggle)
+  [PASS] and MAXIMISES it (second variation < 0): increasing entropy selects the straight worldline
+
+(C) Relativity of simultaneity
+  [PASS] events simultaneous in S separated by dx: dt' = -gamma v dx/c^2 in S'
+
+(D) Length contraction
+  [PASS] rod of rest length L0 moving at v: simultaneous ends in S are L0/gamma apart
+  [PASS] check through the boost: those two events are L0 apart in the rod's frame
+  [PASS] transverse lengths are unchanged (y' = y)
+
+(E) Velocity addition
+  [PASS] v = c tanh(th): gamma = cosh th ((1 - tanh^2) cosh^2 = 1, cosh > 0) and gamma v/c = sinh th, so boost(v) = br(th)
+  [PASS] the Lorentzian boost preserves the metric in rapidity form too
+  [PASS] two collinear boosts compose to one: br(th1) br(th2) = br(th1 + th2)
+  [PASS] rapidities add: c tanh(th1 + th2) = addition of c tanh th1 and c tanh th2
+  [PASS] |u|, |v| < c gives |w| < c: c^2 - w^2 = c^2 (c^2 - u^2)(c^2 - v^2)/(c^2 + uv)^2 > 0
+  [PASS] u = c gives w = c for any v: light speed is the same in both frames
+  [PASS] transverse: w = dx/dt from the boost gives w_x = (u + v)/(1 + uv/c^2), w_y = u_y/(gamma_v (1 + uv/c^2))
+  [PASS] and |w| = c whenever |u| = c in any direction (light-speed invariance)
+
+(F) CONTROLS
+  [PASS] Galilean limit c -> oo: no dilation, no contraction, w -> u + v
+  [PASS] Galilean addition does not keep light speed invariant: c + v != c
+  [PASS] Euclidean arc length: (dtau/dt)^2 - 1 = +v^2/c^2 > 0 for v != 0, moving clocks would run FAST
+  [PASS] and the straight worldline would be a MINIMUM of tau: the entropy principle would select no motion
+
+All checks passed.

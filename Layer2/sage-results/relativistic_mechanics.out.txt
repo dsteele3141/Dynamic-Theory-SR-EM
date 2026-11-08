@@ -1,0 +1,42 @@
+======================================================================
+relativistic_mechanics.sage
+======================================================================
+
+(A) Eq 45: exactness of dS = (dU - F dx)/phi forces F = phi(v) Fhat(x)
+  [PASS] F = phi(v) Fhat(x): d/dx[(dU/dv)/phi] = d/dv[-F/phi] (= 0), so dS is exact
+  [PASS] so the real force phi Fhat is velocity dependent while F/phi = Fhat(x) (Report p.62)
+
+(B) Eqs 46-50: momentum and the Lagrangian
+  [PASS] Eq 46: p = (1/phi) dU/dv = m v / sqrt(1 - v^2/c^2)
+  [PASS] Eq 50: ell = int_0^v p dv = mc^2 (1 - sqrt(1 - v^2/c^2)): d ell/dv = p and ell(0) = 0
+  [PASS] L = mc^2 - mc (ds/dt) - V: -mc times the arc length of the metric ds = c dt phi (Eq 17), plus a constant
+  [PASS] dL/dv = p, dL/dx = Fhat (Eqs 47-48)
+  [PASS] Euler-Lagrange: d/dt[m v gamma] = -V'(x) = Fhat (the SR equation of motion)
+  [PASS] dp/dt = m gamma^3 a: the longitudinal mass of SR
+
+(C) Eqs 51-54: Hamiltonian, energy, four-momentum
+  [PASS] Eq 53: H = v p - L = mc^2 (gamma - 1) + V
+  [PASS] dH/dt = v (dp/dt - Fhat): H is conserved on the Euler-Lagrange motion
+  [PASS] H(x, p) = c sqrt(p^2 + m^2c^2) - mc^2 + V equals Eq 53 at p = m v gamma
+  [PASS] Hamilton: dH/dp = v at p = m v gamma, -dH/dx = Fhat (same motion as Euler-Lagrange)
+  [PASS] Eq 54: E = E0 + (H - V) = gamma mc^2 obeys E^2 = E0^2 + (pc)^2, E0 = mc^2
+  [PASS] p_j = m dx_j/dtau in x0 = ict: p_j p_j = -m^2 c^2, with p_0 = i E/c
+  [PASS] 3D: L = -mc^2/gamma + (q/c) A.v - q Phi gives d(gamma m v)/dt = q(E + v x B/c) (E1's force)
+
+(D) No massive particle reaches c
+  [PASS] finite H - V = K gives gamma = 1 + K/mc^2 and v^2 = c^2 (1 - 1/gamma^2) < c^2
+  [PASS] the work mc^2 (gamma - 1) to reach v diverges as v -> c
+  [PASS] constant force F0: x(t) = (mc^2/F0)(sqrt(1 + (F0 t/mc)^2) - 1) solves dp/dt = F0, conserves H, v -> c
+  [PASS] m = 0: H = pc and v = dH/dp = c exactly (the massless particle moves at the metric's c)
+
+(E) The Report's remark: the path-independent S is not the conserved H
+  [PASS] S = int p dv + V = mc^2 (1 - phi) + V (Report p.59, 'S = ell + V')
+  [PASS] H - S = mc^2 (1 - phi)^2/phi >= 0: equal at v = 0, both = (1/2) m v^2 + V to O(v^2)
+  [PASS] leading difference m v^4/(4 c^2): S is not conserved on accelerated relativistic motion
+
+(F) CONTROLS
+  [PASS] phi = 1: p = m v, H = (1/2) m v^2 + V; constant force gives v = F0 t/m, unbounded (no speed limit)
+  [PASS] real force F = Fhat(x) (no phi) with phi != 1: dS is NOT exact (Eq 45 fails)
+  [PASS] phi built with c' : E^2 = (pc')^2 + (mc'^2)^2 and the massless speed is c', not the light speed c of E2/E4
+
+All checks passed.
