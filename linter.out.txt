@@ -1,8 +1,8 @@
 ========================================================================
 DYNAMIC THEORY -- SAGE LINTER  (linter.py)
-Run: 2026-11-08 20:57:15
+Run: 2026-12-09 17:12:31
 Scanned: Dynamic-Theory-SR-EM (repository root)
-Sage scripts: 11  (across Layer1, Layer2; 0 plot_* skipped)
+Sage scripts: 16  (across Layer1, Layer2; 0 plot_* skipped)
 Cadabra cross-checks: 0
 ========================================================================
 
@@ -18,6 +18,14 @@ bianchi_maxwell.out.txt
 bianchi_maxwell.sage
   [OK  ] path: stdout-capture convention (no self-managed output path).
   [OK  ]:24 signature: g44 = -1 (spacelike mass).
+cp5_radiation_reaction.out.txt
+  [OK  ] runtime: no traceback/Error/FAIL in result output.
+cp5_radiation_reaction.sage
+  [OK  ] path: stdout-capture convention (no self-managed output path).
+doppler_aberration.out.txt
+  [OK  ] runtime: no traceback/Error/FAIL in result output.
+doppler_aberration.sage
+  [OK  ] path: stdout-capture convention (no self-managed output path).
 energy_momentum_tensor.out.txt
   [OK  ] runtime: no traceback/Error/FAIL in result output.
 energy_momentum_tensor.sage
@@ -25,6 +33,10 @@ energy_momentum_tensor.sage
 first_law_lorentz_force.out.txt
   [OK  ] runtime: no traceback/Error/FAIL in result output.
 first_law_lorentz_force.sage
+  [OK  ] path: stdout-capture convention (no self-managed output path).
+larmor_radiation.out.txt
+  [OK  ] runtime: no traceback/Error/FAIL in result output.
+larmor_radiation.sage
   [OK  ] path: stdout-capture convention (no self-managed output path).
 lorentz_group_covariance.out.txt
   [OK  ] runtime: no traceback/Error/FAIL in result output.
@@ -39,9 +51,17 @@ newtonian_limit.out.txt
   [OK  ] runtime: no traceback/Error/FAIL in result output.
 newtonian_limit.sage
   [OK  ] path: stdout-capture convention (no self-managed output path).
+poynting_theorem.out.txt
+  [OK  ] runtime: no traceback/Error/FAIL in result output.
+poynting_theorem.sage
+  [OK  ] path: stdout-capture convention (no self-managed output path).
 relativistic_kinematics.out.txt
   [OK  ] runtime: no traceback/Error/FAIL in result output.
 relativistic_kinematics.sage
+  [OK  ] path: stdout-capture convention (no self-managed output path).
+relativistic_lorentz_uniqueness.out.txt
+  [OK  ] runtime: no traceback/Error/FAIL in result output.
+relativistic_lorentz_uniqueness.sage
   [OK  ] path: stdout-capture convention (no self-managed output path).
 relativistic_mechanics.out.txt
   [OK  ] runtime: no traceback/Error/FAIL in result output.
@@ -61,6 +81,6 @@ seven_to_four_maxwell.sage
   [OK  ] signature consistent: all 2 g44 definition(s) spacelike (g44 < 0).
 
 ========================================================================
-SUMMARY    OK: 25    INFO: 0    WARN: 0    FAIL: 0
+SUMMARY    OK: 35    INFO: 0    WARN: 0    FAIL: 0
 RESULT: CLEAN -- no inconsistencies detected.
 ========================================================================

@@ -1,0 +1,28 @@
+======================================================================
+poynting_theorem.sage
+======================================================================
+  [PASS] homogeneous Maxwell hold identically: div B = 0, curl E + (1/c) dB/dt = 0
+  [PASS] charge conservation follows: d rho/dt + div J = 0
+
+(A) Energy: Poynting's theorem
+  [PASS] du/dt + div S = -J.E (field energy lost = work done on the charges)
+
+(B) Momentum: Maxwell stress
+  [PASS] dg/dt - div sigma = -(rho E + J x B/c) (field momentum lost = Lorentz force density)
+
+(C) Covariant form, metric (+,-,-,-), x0 = ct
+  [PASS] F_ab F^ab = 2 (B^2 - E^2)
+  [PASS] T^00 = u, T^0i = S_i/c, T^ij = -sigma_ij
+  [PASS] T symmetric and traceless (eta_mu_nu T^mu_nu = 0: massless field)
+  [PASS] d_nu T^{mu nu} = -(1/c) F^mu_nu J^nu (all four components)
+
+(D) Plane wave: light carries momentum E/c
+  [PASS] S = c u z-hat (energy flows at c along k)
+  [PASS] |g| c = u: momentum = energy/c (the m = 0 case of E^2 = (pc)^2 + (mc^2)^2)
+  [PASS] momentum flux -sigma_zz = u: radiation pressure on a perfect absorber equals u
+
+(E) CONTROLS
+  [PASS] E1 without the displacement current du/dt + div S != -J.E
+  [PASS] E2 with the wrong stress sign the momentum balance fails
+
+All checks passed.

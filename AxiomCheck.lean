@@ -19,7 +19,9 @@
       lake env lean AxiomCheck.lean
 -/
 import Basic
+import Layer2.Lean.CP5_RadiationReaction
 import Layer2.Lean.LorentzCovariance
+import Layer2.Lean.RelativisticLorentzUniqueness
 import Layer2.Lean.SevenToFourMaxwell
 
 open Lean Elab Command

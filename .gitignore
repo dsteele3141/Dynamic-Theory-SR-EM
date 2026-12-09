@@ -16,3 +16,5 @@ Supplementary_Material*
 
 # Local working notes (not part of the repo)
 CLAUDE.md
+
+__pycache__/

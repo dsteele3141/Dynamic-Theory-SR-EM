@@ -1,0 +1,45 @@
+======================================================================
+cp5_radiation_reaction.sage  (classic problem 5)
+======================================================================
+
+[R1] Larmor term is an exact square; Schott term is a total derivative
+  [PASS] u.u = 1 and u.a = 0 for the parametrisation
+  [PASS] a.a = -(al^2 + be^2 + de^2): acceleration is spacelike, P = -m tau0 a.a >= 0
+  [PASS] u.adot = -(a.a), so the ALD self-force keeps u.u = 1 (u.Gamma = 0)
+  [PASS] time component: Gamma^0 = d/ds(m tau0 a^0) - P u^0 (Schott + Larmor)
+  [PASS] 1D ALD: Gamma = m tau0 h'' (sinh h, cosh h), so m h' = f + m tau0 h''
+
+[R2] Runaways and pre-acceleration of ALD (1D, rapidity w = h')
+  [PASS] no external force: w = A0 exp(s/tau0) solves w = tau0 w' (runaway)
+  [PASS] runaway energy u^0 = cosh h -> infinity as s -> infinity
+  [PASS] Dirac non-runaway solution for s < 0 solves the force-free ALD
+  [PASS] pre-acceleration: w(s<0) = C exp(s/tau0) with C > 0 (C = 2.1166 at tau0=1,T=3)
+  [PASS] LL for s < 0: w = (f + tau0 f')/m = 0 (no pre-acceleration)
+  [PASS] pulse is C1 at its ends (f, f' vanish at 0 and T), so LL has no impulse
+
+[R3] Selection of Landau-Lifshitz by the state premise (4D, general field)
+  [PASS] ALD residual is O(tau0) with coefficient G - m(adot0 + (a0.a0) u): G is forced
+  [PASS] G_LL = q (d_a F^{mn}) u^a u_n + (q^2/m) F^{mn} F_{nl} u^l + (q^2/m)(F u)^2 u^m (textbook LL)
+  [PASS] u.G_LL = 0 on the mass shell u.u = 1 (LL keeps the rest mass)
+  [PASS] LL force vanishes when F = 0 (no runaway: free motion is inertial)
+  [PASS] critical manifold: non-runaway ALD solution = sum_n tau0^n f^(n)/m (cubic f, exact)
+  [PASS] LL = the n <= 1 terms; the remainder is O(tau0^2)
+  [PASS] pulse, 0 < s < T: Dirac's solution solves ALD w - tau0 w' = f/m
+
+[R4] LL recovers Larmor in synchrotron motion (uniform B along z)
+  [PASS] Lorentz force is q gamma v x B: (F u)^2 = -B^2 gamma^2 v^2 direction -y
+  [PASS] dE/dt (LL) = -P (Lienard), with tau0 = 2q^2/(3m)
+
+[R5] Arrow: the sign of tau0 is the T-odd input
+  [PASS] reversal maps ALD(tau0) at -s to ALD(-tau0) of the reversed motion (advanced)
+  [PASS] same for LL: the reversed LL solution obeys LL with -tau0
+  [PASS] 1D radiated power P = -m t0 a.a = m t0 h'^2: at h' = 1, P = m t0 (sign of t0; > 0 iff retarded)
+
+[R6] Numbers (SI, CODATA 2018)
+  tau0(electron) = 6.2664e-24 s, 1/alpha = 137.0360
+  [PASS] tau0(electron) = 6.27e-24 s
+  [PASS] c tau0 / reduced Compton wavelength = 2 alpha/3 = 4.8649e-03
+  E_cl = 2.720e+20 V/m, E_Schwinger = 1.323e+18 V/m, ratio = 205.55
+  [PASS] E_cl / E_Schwinger = 3/(2 alpha) ~ 206: the paradox regime is quantum
+
+All checks passed.

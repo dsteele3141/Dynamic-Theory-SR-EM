@@ -1,0 +1,48 @@
+
+Condition of type: SIMPLE-CONTROL-ERROR
+THROW: The catch MAXIMA::RETURN-FROM-DEBUGGER is undefined.
+Available restarts:
+
+1. (CONTINUE) Extend heap size
+
+Top level.
+> 
+======================================================================
+larmor_radiation.sage
+======================================================================
+
+(A) Lienard-Wiechert potentials solve the vacuum equations (generic 3D r(tau))
+  [PASS] implicit retarded time: dtau/dt = 1/kappa on the cone
+  [PASS] box phi = 0 off the world line (any r(tau) in 3D)
+  [PASS] box A_i = 0 off the world line, i = 1, 2, 3
+  [PASS] Lorenz gauge (1/c) dphi/dt + div A = 0
+
+(B) Lienard-Wiechert fields for any velocity and acceleration
+  [PASS] E from the potentials = Lienard-Wiechert E (velocity + acceleration fields), any v, a
+  [PASS] B = n x E, any v, a
+  [PASS] at an instant of rest: E = q n/R^2 + q n x (n x a)/(c^2 R)
+
+(C) Larmor power from the Poynting flux (charge at rest)
+  [PASS] radiated intensity dP/dOmega = q^2 a^2 sin^2(th)/(4 pi c^3)
+  [PASS] P = 2 q^2 a^2/(3 c^3), independent of R (Larmor)
+
+(D) Lienard power DERIVED from the flux of a moving charge
+  [PASS] v || a: dP/dOmega = q^2 a^2 sin^2 th/(4 pi c^3 (1 - beta cos th)^5)
+  [PASS] v || a: integrated power = (2q^2/3c^3) gam^6 a^2 = Lienard (exact)
+    beta = 1/10: flux integral 0.680202700405, Lienard gam^4 a^2 2/3 = 0.680202700405
+    beta = 1/2: flux integral 1.185185185185, Lienard gam^4 a^2 2/3 = 1.185185185185
+    beta = 9/10: flux integral 18.467220683287, Lienard gam^4 a^2 2/3 = 18.467220683287
+  [PASS] v perp a (synchrotron): flux integral = Lienard (2q^2/3c^3) gam^4 a^2 at beta = 0.1, 0.5, 0.9 (rel. 1e-8)
+  [PASS] U.A = 0 (4-acceleration orthogonal to 4-velocity)
+  [PASS] Lienard = -(2q^2/3c^3) A.A (Lorentz invariant)
+  [PASS] v = 0: Lienard reduces to Larmor
+
+(E) Link to the radiation-reaction force (classic problem 5, E8)
+  [PASS] power of the ALD/LL Larmor term m tau0 (-A.A), tau0 = 2q^2/(3mc^3), equals the Lienard power
+
+(F) CONTROLS
+  [PASS] E0 retarded q/R WITHOUT the Lienard factor kappa fails box phi = 0 (the A-checks are not vacuous)
+  [PASS] E1 instantaneous Coulomb potential of an accelerated charge: box phi != 0
+  [PASS] E2 charge at rest, no acceleration: B = 0, so no energy flux; the cross-term flux (Coulomb x radiation) vanishes as R -> infinity
+
+All checks passed.

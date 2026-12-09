@@ -1,0 +1,37 @@
+======================================================================
+relativistic_lorentz_uniqueness.sage
+======================================================================
+
+(A) DT's kinetic Lagrangian L0 = -m c^2 phi, phi = sqrt(1 - v^2/c^2) (S2)
+  [PASS] Hess_v L0 = m gam (1 + gam^2 v v^T/c^2)
+  [PASS] det Hess_v L0 = m^3 gam^5 (> 0: nondegenerate, a valid multiplier)
+  [PASS] p = dL0/dv = m gam v (relativistic momentum)
+  [PASS] EL(L0)_i = (H0 a)_i = dp_i/dt (acceleration enters only through H0)
+
+(B) Converse: dp/dt = f(t,x,v) from L = L0 + L1 forces L1 affine in v
+  [PASS] acceleration coefficient of EL(L0 + L1) is H0 + Hess_v(L1), for generic L1
+  -> dp/dt = f(t,x,v) has acceleration coefficient H0, so Hess_v(L1) = 0 at every (t,x,v)
+  [PASS] Hess_v(L1) = 0 has a solution
+  [PASS] Hess_v(L1) = 0 forces every quadratic and cubic coefficient to 0 (L1 affine in v)
+  [PASS] the linear coefficients stay free (L1 = alpha + beta.v survives)
+  [PASS] EL(L0 + L1) = 0 is dp/dt = q (E + v x B / c), relativistic p = m gam v
+  [PASS] power: v.f = q E.v (the magnetic part does no work)
+  [PASS] energy: d(m gam c^2)/dt = v.dp/dt along the motion (H0 a . v = d(gam m c^2)/dt)
+  [PASS] the fields of a variational force obey div B = 0 and curl E + (1/c) dB/dt = 0 identically
+  [PASS] gauge: L1 + (q/c) dLambda/dt gives the same equations (Phi, A -> Phi - dLam/c dt, A + grad Lam)
+
+(C) Covariant: affine 4-force keeping the rest mass is (q/c) F u, F antisymmetric
+  [PASS] parametrisation lies on the hyperboloid: u.eta.u = c^2
+  [PASS] u.f = 0 on the hyperboloid has a solution
+  [PASS] b = 0
+  [PASS] eta M is antisymmetric: f_mu = (q/c) F_mu_nu u^nu with F antisymmetric
+  [PASS] the solution space has dimension 20 - rank = 6 (the components of F)
+
+(D) CONTROLS
+  [PASS] D1 Nordstrom L = -mc^2 e^psi phi: multiplier e^psi H0 (not H0)
+  [PASS] D1 its force has no acceleration terms (a genuine force law f(x, v))
+  [PASS] D1 written over H0, its force is NOT affine in v (second v-derivative nonzero): excluded by P2r
+  [PASS] D2 relativistic drag: v-Jacobian not antisymmetric (no affine L1, not variational over H0)
+  [PASS] D3 symmetric affine 4-force f^mu = u^mu: u.eta.f = c^2 != 0 (rest mass not kept)
+
+All checks passed.

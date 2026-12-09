@@ -15,6 +15,8 @@ lean_lib DynamicTheory where
     .one `DynamicTheory,
     .one `Basic,
     .one `PhyslibCompat,
+    .one `Layer2.Lean.CP5_RadiationReaction,
     .one `Layer2.Lean.LorentzCovariance,
+    .one `Layer2.Lean.RelativisticLorentzUniqueness,
     .one `Layer2.Lean.SevenToFourMaxwell
   ]

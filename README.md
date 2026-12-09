@@ -49,6 +49,12 @@ python3 linter.py                   # consistency sweep over all stored outputs
 - `Layer2/Lean/SevenToFourMaxwell.lean` [E2]: Bianchi identity, current conservation and the 5D -> 4D reduction on Physlib's SpaceTime
 - `Layer2/Sage/maxwell_source_from_action.sage` [E3]: the source equations, with the 4 pi, from the F^2 action; gauge invariance iff the current is conserved
 - `Layer2/Sage/same_c_maxwell_mechanics.sage` [E4]: the c of light, of the speed limit and of the metric are one constant
+- `Layer2/Sage/relativistic_lorentz_uniqueness.sage` [E5]: the Lorentz force is the only variational velocity-dependent force for DT's relativistic kinetic term
+- `Layer2/Lean/RelativisticLorentzUniqueness.lean` [E5]: zero velocity-Hessian => affine work term; an affine 4-force keeping the rest mass is (q/c) F u, F antisymmetric
+- `Layer2/Sage/poynting_theorem.sage` [E6]: energy and momentum conservation: Poynting's theorem, Maxwell stress, light carries p = E/c
+- `Layer2/Sage/larmor_radiation.sage` [E7]: retarded (Lienard-Wiechert) fields of any accelerated charge; Larmor and Lienard power
+- `Layer2/Sage/cp5_radiation_reaction.sage` [E8]: radiation reaction: the first-law state premise selects the Landau-Lifshitz force (no runaways, no pre-acceleration)
+- `Layer2/Lean/CP5_RadiationReaction.lean` [E8]: radiation reaction in Lean: Larmor power >= 0, ALD runaways and pre-acceleration, the first-order (LL) force unique
 
 ### Special relativity (Supplementary Materials Sec. S4)
 
@@ -56,6 +62,7 @@ python3 linter.py                   # consistency sweep over all stored outputs
 - `Layer2/Lean/LorentzCovariance.lean` [S1]: covariance for every element of Physlib's LorentzGroup d
 - `Layer2/Sage/relativistic_mechanics.sage` [S2]: relativistic mechanics from the integrating factor: momentum, Lagrangian, Hamiltonian, E^2 = (pc)^2 + (mc^2)^2
 - `Layer2/Sage/relativistic_kinematics.sage` [S3]: proper time as arc length: dilation, contraction, simultaneity, velocity addition
+- `Layer2/Sage/doppler_aberration.sage` [S4]: relativistic Doppler shift (incl. transverse) and aberration of light
 
 ### Newtonian mechanics (Supplementary Materials Sec. S5)
 
