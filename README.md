@@ -9,7 +9,8 @@ contains only the derivations and checks that the article relies on.
 Earlier results (the 5D metric, the force density, the form of the velocity
 factor, the Lorentzian signature, charge conservation and the Physlib bridge)
 are checked in
-[Dynamic-Theory-GR-SM](https://github.com/dsteele3141/Dynamic-Theory-GR-SM)
+[Dynamic-Theory-GR-SM](https://github.com/dsteele3141/Dynamic-Theory-GR-SM),
+pinned to tag `v1.1-cpc` (commit `c8972a5`),
 and are not copied here. The three upstream inputs that repository does not
 hold are carried here under tags U1-U3.
 

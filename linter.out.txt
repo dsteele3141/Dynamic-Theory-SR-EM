@@ -1,6 +1,6 @@
 ========================================================================
 DYNAMIC THEORY -- SAGE LINTER  (linter.py)
-Run: 2026-12-09 17:12:31
+Run: 2026-12-09 17:36:14
 Scanned: Dynamic-Theory-SR-EM (repository root)
 Sage scripts: 16  (across Layer1, Layer2; 0 plot_* skipped)
 Cadabra cross-checks: 0
