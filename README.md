@@ -4,6 +4,14 @@ Code accompanying the article on special relativity, electromagnetism and
 Newtonian mechanics in Dynamic Theory, and its Supplementary Materials. It
 contains only the derivations and checks that the article relies on.
 
+**Web pages** (`webpages/`, served at
+<https://dsteele3141.github.io/Dynamic-Theory-SR-EM/webpages/>): the paper
+(<https://doi.org/10.20944/preprints202612.2214.v1>) and the Supplementary Materials
+as web pages, a code map, and an Explainer that ties each step of the paper to the
+code, at three reading levels, with a list of corrections found while writing it.
+The pages describe release `v1`. The files in `webpages/checks/` were written for the
+Explainer and are not part of that release. Generated; text CC BY 4.0.
+
 ## Dependency
 
 Earlier results (the 5D metric, the force density, the form of the velocity
