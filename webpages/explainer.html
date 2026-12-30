@@ -296,4 +296,5 @@ function setRm(v){document.body.dataset.rm=v;mb.forEach(b=>b.setAttribute('aria-
 mb.forEach(b=>b.addEventListener('click',()=>setRm(b.dataset.m)));
 try{const v=localStorage.getItem('srem-rm');if(v&&['off','key','all'].includes(v))setRm(v)}catch(e){}}</script>
 <script>(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1)),d=e&&e.closest("details.cfold");if(d&&!d.open){d.open=true;e.scrollIntoView();}}addEventListener("hashchange",o);o();})();</script>
+<script src="https://dsteele3141.github.io/assets/ask-claude.js" defer></script>
 </body></html>
